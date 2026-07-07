@@ -1,5 +1,6 @@
 import argparse
 from hhru_parser.api import fetch_vacancies
+from hhru_parser.database import create_table, save_vacancies
 from tqdm import tqdm
 
 
@@ -30,6 +31,9 @@ def main():
     for page in tqdm(range(args.pages), desc = "Parsing pages"):
         vacancies = fetch_vacancies(args.query, page = page)
         all_vacancies.extend(vacancies)
+
+    create_table()
+    save_vacancies(all_vacancies)
 
     for vacancy in all_vacancies:
         print(

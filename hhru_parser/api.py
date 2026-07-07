@@ -1,5 +1,4 @@
 # Communication with hh.ru API
-# query -> requests.get() -> json -> return vacancies
 
 import requests
 from bs4 import BeautifulSoup

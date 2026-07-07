@@ -16,3 +16,6 @@ data/
 
 # system 
 .DS_Store
+
+# database
+*.db
