@@ -40,12 +40,14 @@ def fetch_vacancies(query: str, page: int = 0) -> list[Vacancy]:
     for item in soup.select("[data-qa='vacancy-serp__vacancy']"):
         title = item.select_one("[data-qa='serp-item__title']")
         company = item.select_one("[data-qa='vacancy-serp__vacancy-employer-text']")
+        salary = item.select_one("[data-qa='Vacancy-serp__vacancy-compensation']")
 
         vacancies.append(
             Vacancy(
                 name = title.get_text(strip=True) if title else None,
                 company = company.get_text(strip=True) if company else None,
                 url = title["href"] if title and title.has_attr("href") else None,
+                salary = salary.get_text(strip=True) if salary else None,
             )
         )
 
