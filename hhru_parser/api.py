@@ -17,18 +17,21 @@ def fetch_vacancies(query: str, page: int = 0) -> list[Vacancy]:
     headers = {
         "User-Agent": "Mozilla/5.0"
     }
-
-    response = requests.get(
-        base_url, 
-        params = params,
-        headers = headers,
-        timeout = 10
-        )
+    try:
+        response = requests.get(
+            base_url, 
+            params = params,
+            headers = headers,
+            timeout = 10
+            )
     
-    print(response.url)
-    print(response.status_code)
+        print(response.url)
+        print(response.status_code)
 
-    response.raise_for_status()      #return error code      
+        response.raise_for_status()      #return error code    
+    except requests.RequestException as error:
+        print(f"Request error: {error}")
+        return[]      
 
     soup = BeautifulSoup(response.text, "html.parser")
 

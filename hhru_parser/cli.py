@@ -3,6 +3,7 @@ from hhru_parser.api import fetch_vacancies
 from hhru_parser.database import create_table, save_vacancies
 from tqdm import tqdm
 from hhru_parser.stats import (print_company_stats, print_title_stats)
+from hhru_parser.plots import plot_top_companies
 
 
 def main():
@@ -47,6 +48,7 @@ def main():
 
     print_company_stats(all_vacancies)
     print_title_stats(all_vacancies)
+    plot_top_companies(all_vacancies)
 
 if __name__ == "__main__":
     main()
